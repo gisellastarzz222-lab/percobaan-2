@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pemecah Masalah Belajar - S-I-S-T-E-M</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --accent: #059669;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            background: #0f172a;
+        }
+
+        /* Animated Blue Waves Background */
+        .wave-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(135deg, #1e3a8a, #0284c7, #38bdf8);
+            background-size: 400% 400%;
+            animation: waveAnimation 15s ease infinite;
+        }
+
+        @keyframes waveAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #e2e8f0;
+        }
+
+        .motivation-banner {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(10px);
+            color: #f8fafc;
+            padding: 16px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Jurnal Emosi */
+        .emoji-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .emoji-btn {
+            font-size: 2.2rem;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .emoji-btn:hover, .emoji-btn.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Sistem Solver */
+        .step-container {
+            display: none;
+        }
+
+        .step-container.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.2s;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        button.btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+        }
+
+        button.btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Bulletin Board / Penanda Masalah */
+        .bulletin-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .sticky-note {
+            background: linear-gradient(135deg, #fef08a, #fde047);
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.15);
+            color: #713f12;
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            transform: rotate(-1deg);
+            transition: transform 0.2s;
+        }
+
+        .sticky-note:nth-child(even) {
+            transform: rotate(1.5deg);
+            background: linear-gradient(135deg, #bae6fd, #7dd3fc);
+            color: #0369a1;
+        }
+
+        .sticky-note:hover {
+            transform: scale(1.03) rotate(0deg);
+            z-index: 10;
+        }
+
+        .tracker-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .stat-item h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Mini Game Styling */
+        .game-box {
+            background: rgba(15, 23, 42, 0.03);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .game-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .game-btn {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .game-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="wave-bg"></div>
+
+<div class="container">
+    <header>
+        <h1>Aplikasi S-I-S-T-E-M Belajar</h1>
+        <p>Temukan solusi mandiri & redakan hambatan belajarmu hari ini.</p>
+    </header>
+
+    <!-- 1. Kata Motivasi Awal -->
+    <div class="motivation-banner" id="motivationText">
+        "✨ Rasa penasaran adalah langkah pertama menuju pengetahuan. Tetap semangat!"
+    </div>
+
+    <!-- 2. Jurnal Emosi (Name It to Tame It) -->
+    <div class="card">
+        <h2>🧠 Jurnal Emosi Harian</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Pilih emoji untuk meredakan kepenatan amigdala dan mengaktifkan bagian otak logismu.</p>
+        <div class="emoji-group">
+            <button class="emoji-btn" onclick="selectEmotion('😊', 'Senang')">😊</button>
+            <button class="emoji-btn" onclick="selectEmotion('🥱', 'Bosan')">🥱</button>
+            <button class="emoji-btn" onclick="selectEmotion('❓', 'Bingung')">❓</button>
+            <button class="emoji-btn" onclick="selectEmotion('🔥', 'Bersemangat')">🔥</button>
+        </div>
+        <p id="emotionStatus" style="text-align: center; font-weight: 600; color: var(--accent); margin-top: 10px;"></p>
+    </div>
+
+    <!-- 3. Fitur Utama: S-I-S-T-E-M Solver -->
+    <div class="card">
+        <h2>🧭 S-I-S-T-E-M Solver (Daily Problem)</h2>
+        <p><strong>Masalah Hari Ini:</strong> "Mengapa kamu sering kehilangan fokus saat belajar?"</p>
+        <hr style="margin: 15px 0; border: 0; border-top: 1px solid var(--border);">
+
+        <!-- Step S: Situasi -->
+        <div id="stepS" class="step-container active">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 5px;">1. Situasi</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Kapan dan di mana biasanya fokusmu mulai buyar?</p>
+            <textarea id="inputSituasi" placeholder="Tuliskan situasinya..."></textarea>
+            <button class="btn" onclick="nextStep('I')">Lanjut ke Identifikasi ➔</button>
+        </div>
+
+        <!-- Step I: Identifikasi -->
+        <div id="stepI" class="step-container">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 5px;">2. Identifikasi</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Apa pemicu utamanya (notifikasi HP, suasana sekitar, atau kelelahan)?</p>
+            <textarea id="inputIdentifikasi" placeholder="Tuliskan pemicunya..."></textarea>
+            <button class="btn" onclick="nextStep('S2')">Lanjut ke Susun ➔</button>
+        </div>
+
+        <!-- Step S2: Susun -->
+        <div id="stepS2" class="step-container">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 5px;">3. Susun Solusi</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Langkah kecil apa yang bisa kamu ambil untuk mengatasinya?</p>
+            <textarea id="inputSusun" placeholder="Tuliskan rencana solusinya..."></textarea>
+            <button class="btn" onclick="finishSystem()">Selesaikan S-I-S-T-E-M ✨</button>
+        </div>
+    </div>
+
+    <!-- 4. Penanda Masalah & Bulletin Board -->
+    <div class="card">
+        <h2>📌 Papan Penanda Masalah (Bulletin Board)</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">Catat hambatan belajar pribadi di sini layaknya menempelkan memo.</p>
+        <input type="text" id="newProblem" placeholder="Tulis masalah atau hambatan lain (misal: Sulit memahami rumus kimia)...">
+        <button class="btn" onclick="addProblemNote()">Tempel ke Papan</button>
+        
+        <div class="bulletin-board" id="bulletinBoard">
+            <div class="sticky-note">
+                <span>Sulit memahami materi pecahan matematika lanjutan.</span>
+                <small style="font-weight: bold; margin-top: 5px;">Status: [Aktif]</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Mini Game Asah Logika Singkat -->
+    <div class="card">
+        <h2>🎮 Mini Game: Asah Fokus & Logika Singkat</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Selesaikan teka-teki mikro untuk menyegarkan otak sebelum kembali belajar!</p>
+        
+        <div class="game-box">
+            <p id="gameQuestion" style="font-weight: 600; font-size: 1.05rem; margin-bottom: 10px;">Pertanyaan: Jika kamu membaca 2 halaman buku dalam 2 menit, berapa lama waktu untuk membaca 10 halaman?</p>
+            <div class="game-options" id="gameOptions">
+                <button class="game-btn" onclick="checkAnswer(false)">5 Menit</button>
+                <button class="game-btn" onclick="checkAnswer(true)">10 Menit</button>
+                <button class="game-btn" onclick="checkAnswer(false)">20 Menit</button>
+                <button class="game-btn" onclick="checkAnswer(false)">2 Menit</button>
+            </div>
+            <p id="gameFeedback" style="margin-top: 12px; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <!-- 6. Habit Tracker & Lencana (Rank) -->
+    <div class="card">
+        <h2>🏆 Jejak Kebiasaan (Habit Tracker)</h2>
+        <div class="tracker-stats">
+            <div class="stat-item">
+                <h3 id="solvedCount">1</h3>
+                <p>Tugas Diselesaikan</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="gameScore">0</h3>
+                <p>Skor Mini Game</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="userRank">Pemula 🥉</h3>
+                <p>Pangkat Damar</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSolved = 1;
+    let miniGameScore = 0;
+
+    function selectEmotion(emoji, name) {
+        document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+        event.currentTarget.classList.add('selected');
+        document.getElementById('emotionStatus').innerText = `Emosi berhasil dinamai: ${name} ${emoji}. Amigdala mereda, fokus kembali jernih!`;
+    }
+
+    function nextStep(stepId) {
+        if(stepId === 'I') {
+            document.getElementById('stepS').classList.remove('active');
+            document.getElementById('stepI').classList.add('active');
+        } else if(stepId === 'S2') {
+            document.getElementById('stepI').classList.remove('active');
+            document.getElementById('stepS2').classList.add('active');
+        }
+    }
+
+    function finishSystem() {
+        alert("Luar Biasa! Kamu berhasil menyelesaikan tahapan S-I-S-T-E-M hari ini.");
+        currentSolved++;
+        document.getElementById('solvedCount').innerText = currentSolved;
+        updateRank();
+        
+        // Reset steps
+        document.getElementById('stepS2').classList.remove('active');
+        document.getElementById('stepS').classList.add('active');
+        document.getElementById('inputSituasi').value = "";
+        document.getElementById('inputIdentifikasi').value = "";
+        document.getElementById('inputSusun').value = "";
+    }
+
+    function addProblemNote() {
+        const text = document.getElementById('newProblem').value;
+        if(text.trim() === "") return;
+
+        const board = document.getElementById('bulletinBoard');
+        const note = document.createElement('div');
+        note.className = 'sticky-note';
+        note.innerHTML = `<span>${text}</span><small style="font-weight: bold; margin-top: 5px;">Status: [Aktif]</small>`;
+        board.appendChild(note);
+
+        document.getElementById('newProblem').value = "";
+    }
+
+    function checkAnswer(isCorrect) {
+        const feedback = document.getElementById('gameFeedback');
+        if(isCorrect) {
+            feedback.style.color = "var(--accent)";
+            feedback.innerText = "🎉 Benar! Kamu mendapatkan +10 poin lencana Damar!";
+            miniGameScore += 10;
+            document.getElementById('gameScore').innerText = miniGameScore;
+            updateRank();
+            setTimeout(resetGame, 2000);
+        } else {
+            feedback.style.color = "#dc2626";
+            feedback.innerText = "❌ Kurang tepat, coba asah logikamu lagi!";
+        }
+    }
+
+    function resetGame() {
+        document.getElementById('gameFeedback').innerText = "";
+    }
+
+    function updateRank() {
+        const totalPower = currentSolved * 10 + miniGameScore;
+        const rankEl = document.getElementById('userRank');
+        if(totalPower >= 50) {
+            rankEl.innerText = "Master Problem Solver 👑";
+        } else if(totalPower >= 30) {
+            rankEl.innerText = "Ahli Strategi 🥇";
+        } else if(totalPower >= 15) {
+            rankEl.innerText = "Pejuang Fokus 🥈";
+        } else {
+            rankEl.innerText = "Pemula 🥉";
+        }
+    }
+</script>
+
+</body>
+</html>
